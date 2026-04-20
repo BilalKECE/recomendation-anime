@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime Recommender</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #38bdf8;
+    }
+
+    select, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #38bdf8;
+      color: #000;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #1e293b;
+      border-radius: 10px;
+      display: inline-block;
+      text-align: left;
+      max-width: 400px;
+    }
+
+    .result img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎌 Anime Recommender</h1>
+  <p>Select your favorite genre:</p>
+
+  <select id="genre">
+    <option value="action">Action</option>
+    <option value="romance">Romance</option>
+    <option value="fantasy">Fantasy</option>
+    <option value="comedy">Comedy</option>
+    <option value="slice">Slice of Life</option>
+    <option value="Horor">Horor</option>
+    <option value="School">School life</option>
+    <option value="sports">Sports</option>
+    <option value="Music">Music</option>
+  </select>
+
+  <br>
+  <button onclick="recommendAnime()">Get Recommendation</button>
+
+  <div id="output"></div>
+
+  <script>
+    const animeDatabase = {
+      action: [
+        {
+          title: "Jujutsu kaisen",
+          desc: "Yuji Itadori, siswa SMA dengan fisik super yang terjun ke dunia sihir setelah memakan jari terkutuk milik Ryomen Sukuna, raja kutukan terkuat, untuk menyelamatkan temannya. ",
+          img: "https://i.pinimg.com/1200x/6a/34/a0/6a34a0151caa478109fa6cdbdda60c7e.jpg"
+        },
+        {
+          title: "Demon Slayer",
+          desc: "Tanjiro Kamado, anak baik hati yang keluarganya dibantai iblis, sementara adiknya, Nezuko, berubah menjadi iblis namun masih memiliki sisi manusia.",
+          img: "https://i.pinimg.com/1200x/b0/20/8d/b0208dfcb7b2ee8740f825b5ec83c509.jpg"
+        },
+        {
+            title: "Naruto",
+            desc: "Naruto Uzumaki, seorang ninja yatim piatu yang dikucilkan karena memiliki rubah ekor sembilan (Kyuubi) di tubuhnya. Ia bertekad menjadi Hokage, pemimpin terkuat di Desa Konoha, untuk mendapatkan pengakuan.",
+            img: "https://i.pinimg.com/1200x/3a/8c/63/3a8c63737ae2d94f9d4f09f477e3df34.jpg"
+        },
+        {
+            title: "Boku no hero academia",
+            desc: "kisah Izuku Midoriya (Deku), seorang remaja tanpa kekuatan super (quirk) di dunia di mana 80% manusia memilikinya.",
+            img: "https://i.pinimg.com/736x/94/ea/f3/94eaf36ebaef4a16cc0931b1dcdf2f27.jpg"
+        },
+        {
+            title: "Black Clover",
+            desc: "Asta, anak laki-laki yang lahir tanpa sihir di dunia yang mengandalkan sihir. Bersama rival sekaligus sahabatnya, Yuno, yang sangat berbakat, Asta bertekad menjadi Kaisar Sihir.",
+            img: "https://i.pinimg.com/736x/fb/48/bc/fb48bcbd2ab28ed9d09746197900c7f0.jpg"
+        }
+      ],
+      romance: [
+        {
+          title: "Your Name",
+          desc: "A beautiful story about two souls connected by fate.",
+          img: "https://upload.wikimedia.org/wikipedia/en/0/0b/Your_Name_poster.png"
+        },
+        {
+          title: "Toradora",
+          desc: "A sweet high school love story with strong characters.",
+          img: "https://upload.wikimedia.org/wikipedia/en/6/6c/Toradora_DVD_vol1.jpg"
+        },
+        {
+            title: "Kaguya sama love is war",
+            desc: "dua siswa jenius, Kaguya Shinomiya dan Miyuki Shirogane, yang saling jatuh cinta namun terlalu bangga untuk mengaku lebih dulu.",
+            img: "https://i.pinimg.com/736x/4c/68/32/4c68320c22d9e144f4653ddfa18c24ba.jpg"
+        },
+        {
+            title: "Otonari no tenshi sama",
+            desc: "Amane Fujimiya, siswa SMA penyendiri yang hidup berantakan, dan tetangga sebelahnya, Mahiru Shiina, gadis tercantik dan sempurna di sekolah. Hubungan mereka berubah dari orang asing menjadi dekat setelah Amane meminjamkan payung saat hujan.",
+            img: "https://i.pinimg.com/736x/e2/07/dc/e207dcf53c1be7bbf9d279eefedd4843.jpg"
+        }
+      ],
+      fantasy: [
+        {
+          title: "Frieren: Beyond Journey's End",
+          desc: "A mage reflects on life after an epic adventure.",
+          img: "https://upload.wikimedia.org/wikipedia/en/3/3b/Frieren_Beyond_Journey%27s_End_key_visual.jpg"
+        },
+        {
+          title: "Re:Zero",
+          desc: "A boy relives time in a fantasy world with deadly consequences.",
+          img: "https://upload.wikimedia.org/wikipedia/en/1/1c/ReZero_cover.jpg"
+        },
+        {
+            title: "Wistoria's wand and sword",
+            desc: "seorang pemuda di dunia sihir yang tidak bisa menggunakan sihir sama sekali. Bertekad menepati janji masa kecil, Will masuk akademi sihir dan bertarung menggunakan pedang, mengandalkan kekuatan fisik dan pedang magis untuk mencapai puncak menara, melawan diskriminasi dan monster.",
+            img: "https://i.pinimg.com/736x/5c/15/26/5c15266495a61e22c9f8d4666d73c09e.jpg"
+        }
+      ],
+      comedy: [
+        {
+          title: "One Punch Man",
+          desc: "A hero who defeats enemies with one punch.",
+          img: "https://upload.wikimedia.org/wikipedia/en/9/9a/OnePunchMan_manga_cover.png"
+        },
+        {
+          title: "KonoSuba",
+          desc: "Kazuma Satou, seorang NEET (remaja penyendiri) yang meninggal secara konyol, lalu bereinkarnasi ke dunia fantasi mirip RPG bersama dewi Aqua.",
+          img: "https://i.pinimg.com/736x/9f/17/c7/9f17c7a60792404764635da9fdac07ae.jpg"
+        },
+        {
+            title: "Gintama",
+            desc: "seri komedi-aksi fiksi ilmiah berlatar era Edo yang dijajah alien (Amanto)",
+            img: "https://i.pinimg.com/736x/c9/37/a1/c937a1733dea6bbe9c9e6089577bedc9.jpg"
+        }
+      ],
+      slice: [
+        {
+          title: "Your Lie in April",
+          desc: "A touching story about music, life, and healing.",
+          img: "https://upload.wikimedia.org/wikipedia/en/7/7d/Your_Lie_in_April.jpg"
+        },
+        {
+          title: "Clannad",
+          desc: "A heartfelt story about family and relationships.",
+          img: "https://upload.wikimedia.org/wikipedia/en/2/2e/Clannad_game_cover.jpg"
+        }
+      ],
+      Horor: [
+        {
+            title: "Dark gathering",
+            desc: "Keitarou Gentouga, mahasiswa yang menarik roh jahat, dan Yayoi Houzuki, gadis genius yang memburu hantu untuk menemukan arwah ibunya.",
+            img: "https://i.pinimg.com/736x/56/29/31/562931e6f1cf28ab7736dad1a5037401.jpg"
+        },
+        {
+            title: "uzumaki",
+            desc: "mengisahkan kutukan misterius berbentuk spiral (pusaran) di kota fiktif Kurouzu-cho.",
+            img: "https://i.pinimg.com/736x/69/a9/18/69a9187a2fafda2e618da552a48b054d.jpg"
+        },
+        {
+            title: "berserk",
+            desc: "mengikuti kisah Guts, seorang prajurit bayaran tangguh yang mencari balas dendam terhadap Griffith, pemimpin karismatik kelompok tentara bayaran",
+            img: "https://i.pinimg.com/1200x/80/66/e2/8066e24f696a559f861ffb027979fbb5.jpg"
+        }
+      ],
+      Music: [
+        {
+            title: "K-on",
+            desc: "kehidupan sehari-hari lima siswi SMA anggota Klub Musik Ringan (Light Music Club) di SMA Sakuragaoka, yang berusaha menyelamatkan klub dari pembubaran.",
+            img: "https://i.pinimg.com/736x/fa/43/cb/fa43cbebd1f37e9a88309a14d432e271.jpg"
+        },
+        {
+            title: "Bocchi the rock",
+            desc: "Hitori Bocchi Gotou, gadis SMA yang sangat introvert dan cemas sosial, namun mahir bermain gitar.",
+            img: "https://i.pinimg.com/736x/f3/a1/81/f3a181a4d06d24255aa29f23724d56c3.jpg"
+        }
+      ]
+    };
+
+    function recommendAnime() {
+      const genre = document.getElementById("genre").value;
+      const list = animeDatabase[genre];
+      const randomAnime = list[Math.floor(Math.random() * list.length)];
+
+      document.getElementById("output").innerHTML = `
+        <div class="result">
+          <img src="${randomAnime.img}" alt="${randomAnime.title}">
+          <h2>${randomAnime.title}</h2>
+          <p>${randomAnime.desc}</p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
